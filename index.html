@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAKSHA PATH | Highway Safety Command Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>RAKSHA PATH</h1>
+        <p class="subtitle">Adaptive Highway Safety &amp; Hazard Warning System</p>
+      </div>
+      <div class="node-pill" id="nodeInfo">NODE-RH-01 • Loading...</div>
+    </header>
+
+    <section id="statusBanner" class="status-banner safe">
+      <div class="status-main" id="statusText">SAFE NOW</div>
+      <div class="status-sub" id="signalBadge">SIGNAL: GREEN</div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <span class="label">Rainfall / Wetness</span>
+        <div class="value" id="rainVal">0%</div>
+      </div>
+      <div class="card">
+        <span class="label">mmWave Radar</span>
+        <div class="value" id="radarVal">CLEAR</div>
+      </div>
+      <div class="card">
+        <span class="label">Dynamic Hazard Score</span>
+        <div class="value" id="hazardVal">0%</div>
+      </div>
+      <div class="card">
+        <span class="label">Logged Events (Critical / SOS)</span>
+        <div class="value" id="statsVal">0 (0 / 0)</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Live Node Test &amp; Mode Simulator</h2>
+        <span class="hint">Push real or simulated states to SQLite</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-safe" onclick="sendSim(0, false)">Simulate SAFE NOW</button>
+        <button class="btn btn-warn" onclick="sendSim(45, false)">Simulate GO SLOW (Rain)</button>
+        <button class="btn btn-danger" onclick="sendSim(85, false)">Simulate FLOOD!</button>
+        <button class="btn btn-sos" onclick="sendSim(92, true)">Simulate SOS! (Trapped)</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Database Telemetry History (SQLite)</h2>
+        <span class="hint">Auto-refreshes every 1.5s</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Time (UTC)</th>
+              <th>Rain %</th>
+              <th>mmWave</th>
+              <th>Hazard</th>
+              <th>Signal</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="logsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
